@@ -585,6 +585,223 @@
         }
 
         /* ═══════════════════════════════════════════════════════ */
+        /* Stages Section */
+        /* ═══════════════════════════════════════════════════════ */
+        .stages {
+            padding: var(--spacing-xl) 0;
+            background: var(--color-background);
+        }
+
+        .stages__title {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 900;
+        }
+
+        .stages__subtitle {
+            text-align: center;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-lg);
+            font-size: 1.1rem;
+        }
+
+        .stages__tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .stages__tab {
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: var(--color-text-secondary);
+            font-family: var(--font-body);
+        }
+
+        .stages__tab:hover {
+            border-color: var(--color-accent);
+            color: var(--color-text);
+        }
+
+        .stages__tab--active {
+            background: var(--color-accent);
+            color: #000;
+            border-color: var(--color-accent);
+        }
+
+        .stages__tab--active:hover {
+            color: #000;
+        }
+
+        .stages__tier {
+            display: none;
+        }
+
+        .stages__tier--active {
+            display: block;
+        }
+
+        .stages__tier-header {
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius);
+            background: var(--color-background-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stages__tier-name {
+            font-size: 1.3rem;
+            font-weight: 900;
+            margin-bottom: 0.3rem;
+        }
+
+        .stages__tier-desc {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .stages__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: var(--spacing-sm);
+        }
+
+        .stages__card {
+            background: var(--color-background-card);
+            border-radius: var(--border-radius);
+            padding: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stages__card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .stages__card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Tier color themes */
+        .stages__card--beginner::before { background: var(--color-success); }
+        .stages__card--beginner:hover { border-color: var(--color-success); }
+
+        .stages__card--easy::before { background: #66ccff; }
+        .stages__card--easy:hover { border-color: #66ccff; }
+
+        .stages__card--normal::before { background: var(--color-accent); }
+        .stages__card--normal:hover { border-color: var(--color-accent); }
+
+        .stages__card--hard::before { background: #ff8800; }
+        .stages__card--hard:hover { border-color: #ff8800; }
+
+        .stages__card--extreme::before { background: var(--color-danger); }
+        .stages__card--extreme:hover { border-color: var(--color-danger); }
+
+        .stages__card--hell::before { background: linear-gradient(90deg, #ff0000, #8B0000); }
+        .stages__card--hell:hover { border-color: #ff0000; }
+
+        .stages__card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+        }
+
+        .stages__card-number {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stages__card-emoji {
+            font-size: 1.3rem;
+        }
+
+        .stages__card-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            line-height: 1.3;
+        }
+
+        .stages__card-params {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .stages__param {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+        }
+
+        .stages__param-label {
+            color: var(--color-text-secondary);
+        }
+
+        .stages__param-value {
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .stages__difficulty-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin-top: 0.8rem;
+            overflow: hidden;
+        }
+
+        .stages__difficulty-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        .stages__difficulty-fill--beginner { background: var(--color-success); }
+        .stages__difficulty-fill--easy { background: #66ccff; }
+        .stages__difficulty-fill--normal { background: var(--color-accent); }
+        .stages__difficulty-fill--hard { background: #ff8800; }
+        .stages__difficulty-fill--extreme { background: var(--color-danger); }
+        .stages__difficulty-fill--hell { background: linear-gradient(90deg, #ff0000, #8B0000); }
+
+        .stages__tier-name--beginner { color: var(--color-success); }
+        .stages__tier-name--easy { color: #66ccff; }
+        .stages__tier-name--normal { color: var(--color-accent); }
+        .stages__tier-name--hard { color: #ff8800; }
+        .stages__tier-name--extreme { color: var(--color-danger); }
+        .stages__tier-name--hell { color: #ff0000; }
+
+        @media (max-width: 767px) {
+            .stages__grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════ */
         /* Outcome Section */
         /* ═══════════════════════════════════════════════════════ */
         .outcome {
@@ -876,6 +1093,476 @@
             </div>
         </section>
         
+        <!-- Stages Section -->
+        <section class="stages" aria-labelledby="stages-heading">
+            <div class="container">
+                <h2 id="stages-heading" class="stages__title">
+                    🗺️ 全30ステージ制覇せよ
+                </h2>
+                <p class="stages__subtitle">駅から始まり、地獄の果てまで。難易度は段階的に上昇する。</p>
+
+                <div class="stages__tabs">
+                    <button class="stages__tab stages__tab--active" data-tier="beginner">入門 (1-5)</button>
+                    <button class="stages__tab" data-tier="easy">初級 (6-10)</button>
+                    <button class="stages__tab" data-tier="normal">中級 (11-16)</button>
+                    <button class="stages__tab" data-tier="hard">上級 (17-22)</button>
+                    <button class="stages__tab" data-tier="extreme">超級 (23-27)</button>
+                    <button class="stages__tab" data-tier="hell">地獄 (28-30)</button>
+                </div>
+
+                <!-- 入門 Tier: Stage 1-5 -->
+                <div class="stages__tier stages__tier--active" data-tier="beginner">
+                    <div class="stages__tier-header">
+                        <div class="stages__tier-name stages__tier-name--beginner">🌱 入門 ～まだ余裕ある～</div>
+                        <div class="stages__tier-desc">基本操作を覚えよう。乗客も少なく、時間にも余裕あり。</div>
+                    </div>
+                    <div class="stages__grid">
+                        <article class="stages__card stages__card--beginner animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 01</span>
+                                <span class="stages__card-emoji">🚶</span>
+                            </div>
+                            <h3 class="stages__card-name">朝の通勤路</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">2人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">50m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">60秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--beginner" style="width: 5%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--beginner animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 02</span>
+                                <span class="stages__card-emoji">🏢</span>
+                            </div>
+                            <h3 class="stages__card-name">オフィスの廊下</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">3人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">60m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">55秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--beginner" style="width: 10%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--beginner animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 03</span>
+                                <span class="stages__card-emoji">🚉</span>
+                            </div>
+                            <h3 class="stages__card-name">駅のホーム</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">4人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">70m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">55秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--beginner" style="width: 13%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--beginner animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 04</span>
+                                <span class="stages__card-emoji">🏬</span>
+                            </div>
+                            <h3 class="stages__card-name">ショッピングモール</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">5人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">80m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">50秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--beginner" style="width: 15%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--beginner animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 05</span>
+                                <span class="stages__card-emoji">🌳</span>
+                            </div>
+                            <h3 class="stages__card-name">公園の小道</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">6人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">90m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">50秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--beginner" style="width: 18%;"></div></div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- 初級 Tier: Stage 6-10 -->
+                <div class="stages__tier" data-tier="easy">
+                    <div class="stages__tier-header">
+                        <div class="stages__tier-name stages__tier-name--easy">💧 初級 ～ちょっとヤバい～</div>
+                        <div class="stages__tier-desc">乗客が増え始め、便意も加速。油断するとすぐ限界に。</div>
+                    </div>
+                    <div class="stages__grid">
+                        <article class="stages__card stages__card--easy animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 06</span>
+                                <span class="stages__card-emoji">🚇</span>
+                            </div>
+                            <h3 class="stages__card-name">地下鉄コンコース</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">7人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">100m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">48秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--easy" style="width: 22%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--easy animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 07</span>
+                                <span class="stages__card-emoji">🏥</span>
+                            </div>
+                            <h3 class="stages__card-name">病院の待合室</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">8人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">110m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">46秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--easy" style="width: 27%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--easy animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 08</span>
+                                <span class="stages__card-emoji">🎪</span>
+                            </div>
+                            <h3 class="stages__card-name">商店街の雑踏</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">9人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">120m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">45秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--easy" style="width: 30%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--easy animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 09</span>
+                                <span class="stages__card-emoji">🎓</span>
+                            </div>
+                            <h3 class="stages__card-name">大学キャンパス</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">10人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">130m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">43秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--easy" style="width: 33%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--easy animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 10</span>
+                                <span class="stages__card-emoji">🏟️</span>
+                            </div>
+                            <h3 class="stages__card-name">イベント会場入口</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">11人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">140m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">42秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--easy" style="width: 37%;"></div></div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- 中級 Tier: Stage 11-16 -->
+                <div class="stages__tier" data-tier="normal">
+                    <div class="stages__tier-header">
+                        <div class="stages__tier-name stages__tier-name--normal">⚡ 中級 ～本気で限界～</div>
+                        <div class="stages__tier-desc">乗客の動きが速くなり、距離も伸びる。ここからが本番。</div>
+                    </div>
+                    <div class="stages__grid">
+                        <article class="stages__card stages__card--normal animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 11</span>
+                                <span class="stages__card-emoji">🚂</span>
+                            </div>
+                            <h3 class="stages__card-name">満員電車内</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">12人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">150m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">40秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--normal" style="width: 40%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--normal animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 12</span>
+                                <span class="stages__card-emoji">🏪</span>
+                            </div>
+                            <h3 class="stages__card-name">コンビニ激戦区</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">13人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">160m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">38秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--normal" style="width: 43%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--normal animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 13</span>
+                                <span class="stages__card-emoji">🎰</span>
+                            </div>
+                            <h3 class="stages__card-name">繁華街の裏路地</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">14人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">170m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">37秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--normal" style="width: 47%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--normal animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 14</span>
+                                <span class="stages__card-emoji">🗼</span>
+                            </div>
+                            <h3 class="stages__card-name">観光地の大混雑</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">15人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">180m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">36秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--normal" style="width: 50%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--normal animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 15</span>
+                                <span class="stages__card-emoji">🎆</span>
+                            </div>
+                            <h3 class="stages__card-name">花火大会の帰り道</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">16人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">190m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">35秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--normal" style="width: 53%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--normal animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 16</span>
+                                <span class="stages__card-emoji">🏯</span>
+                            </div>
+                            <h3 class="stages__card-name">初詣の参道</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">17人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">200m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">34秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--normal" style="width: 57%;"></div></div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- 上級 Tier: Stage 17-22 -->
+                <div class="stages__tier" data-tier="hard">
+                    <div class="stages__tier-header">
+                        <div class="stages__tier-name stages__tier-name--hard">🔥 上級 ～尊厳の危機～</div>
+                        <div class="stages__tier-desc">高速で動く乗客、短い制限時間。集中力が試される。</div>
+                    </div>
+                    <div class="stages__grid">
+                        <article class="stages__card stages__card--hard animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 17</span>
+                                <span class="stages__card-emoji">🏙️</span>
+                            </div>
+                            <h3 class="stages__card-name">渋谷スクランブル</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">18人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">210m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">33秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--hard" style="width: 60%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--hard animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 18</span>
+                                <span class="stages__card-emoji">🎪</span>
+                            </div>
+                            <h3 class="stages__card-name">フェスティバル会場</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">19人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">220m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">32秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--hard" style="width: 63%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--hard animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 19</span>
+                                <span class="stages__card-emoji">🚄</span>
+                            </div>
+                            <h3 class="stages__card-name">新幹線ホーム</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">20人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">230m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">31秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--hard" style="width: 67%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--hard animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 20</span>
+                                <span class="stages__card-emoji">🎄</span>
+                            </div>
+                            <h3 class="stages__card-name">クリスマスの繁華街</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">21人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">240m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">30秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--hard" style="width: 70%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--hard animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 21</span>
+                                <span class="stages__card-emoji">⚾</span>
+                            </div>
+                            <h3 class="stages__card-name">野球場の7回裏</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">22人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">250m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">29秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--hard" style="width: 73%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--hard animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 22</span>
+                                <span class="stages__card-emoji">🎃</span>
+                            </div>
+                            <h3 class="stages__card-name">ハロウィン渋谷</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">23人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">260m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">28秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--hard" style="width: 77%;"></div></div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- 超級 Tier: Stage 23-27 -->
+                <div class="stages__tier" data-tier="extreme">
+                    <div class="stages__tier-header">
+                        <div class="stages__tier-name stages__tier-name--extreme">💀 超級 ～もう限界超えてる～</div>
+                        <div class="stages__tier-desc">人間の限界を超えた便意。一瞬の判断ミスが命取り。</div>
+                    </div>
+                    <div class="stages__grid">
+                        <article class="stages__card stages__card--extreme animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 23</span>
+                                <span class="stages__card-emoji">🎵</span>
+                            </div>
+                            <h3 class="stages__card-name">ライブ終わりの出口</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">25人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">280m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">27秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--extreme" style="width: 80%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--extreme animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 24</span>
+                                <span class="stages__card-emoji">✈️</span>
+                            </div>
+                            <h3 class="stages__card-name">空港ターミナル</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">26人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">300m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">26秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--extreme" style="width: 83%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--extreme animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 25</span>
+                                <span class="stages__card-emoji">🏃‍♂️</span>
+                            </div>
+                            <h3 class="stages__card-name">マラソン大会のゴール</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">28人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">320m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">25秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--extreme" style="width: 87%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--extreme animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 26</span>
+                                <span class="stages__card-emoji">🎌</span>
+                            </div>
+                            <h3 class="stages__card-name">年越しカウントダウン</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">30人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">340m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">24秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--extreme" style="width: 90%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--extreme animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 27</span>
+                                <span class="stages__card-emoji">🏟️</span>
+                            </div>
+                            <h3 class="stages__card-name">W杯決勝ハーフタイム</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">32人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">360m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">23秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--extreme" style="width: 93%;"></div></div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- 地獄 Tier: Stage 28-30 -->
+                <div class="stages__tier" data-tier="hell">
+                    <div class="stages__tier-header">
+                        <div class="stages__tier-name stages__tier-name--hell">👹 地獄 ～尊厳崩壊寸前～</div>
+                        <div class="stages__tier-desc">クリアできたら伝説。人間の尊厳の最終防衛線。</div>
+                    </div>
+                    <div class="stages__grid">
+                        <article class="stages__card stages__card--hell animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 28</span>
+                                <span class="stages__card-emoji">🌊</span>
+                            </div>
+                            <h3 class="stages__card-name">コミケ最終日</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">35人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">400m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">22秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--hell" style="width: 95%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--hell animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 29</span>
+                                <span class="stages__card-emoji">🔥</span>
+                            </div>
+                            <h3 class="stages__card-name">新宿駅ラッシュアワー</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">38人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">450m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">20秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--hell" style="width: 97%;"></div></div>
+                        </article>
+                        <article class="stages__card stages__card--hell animate-on-scroll">
+                            <div class="stages__card-header">
+                                <span class="stages__card-number">Stage 30</span>
+                                <span class="stages__card-emoji">💀</span>
+                            </div>
+                            <h3 class="stages__card-name">大晦日の新宿駅 × 終電</h3>
+                            <div class="stages__card-params">
+                                <div class="stages__param"><span class="stages__param-label">乗客数</span><span class="stages__param-value">42人</span></div>
+                                <div class="stages__param"><span class="stages__param-label">距離</span><span class="stages__param-value">500m</span></div>
+                                <div class="stages__param"><span class="stages__param-label">制限時間</span><span class="stages__param-value">18秒</span></div>
+                            </div>
+                            <div class="stages__difficulty-bar"><div class="stages__difficulty-fill stages__difficulty-fill--hell" style="width: 100%;"></div></div>
+                        </article>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
         <!-- Outcome Section -->
         <section class="outcome" aria-labelledby="outcome-heading">
             <div class="container">
@@ -958,6 +1645,29 @@
                     gauge.style.transition = 'width 1.5s ease-out';
                 });
             }, 500);
+
+            // Stages tab switching
+            const stageTabs = document.querySelectorAll('.stages__tab');
+            const stageTiers = document.querySelectorAll('.stages__tier');
+
+            stageTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tier = tab.getAttribute('data-tier');
+
+                    stageTabs.forEach(t => t.classList.remove('stages__tab--active'));
+                    stageTiers.forEach(t => t.classList.remove('stages__tier--active'));
+
+                    tab.classList.add('stages__tab--active');
+                    const activeTier = document.querySelector('.stages__tier[data-tier="' + tier + '"]');
+                    if (activeTier) {
+                        activeTier.classList.add('stages__tier--active');
+                        // Re-observe new elements for scroll animation
+                        activeTier.querySelectorAll('.animate-on-scroll').forEach(el => {
+                            observer.observe(el);
+                        });
+                    }
+                });
+            });
             
         });
     </script>
